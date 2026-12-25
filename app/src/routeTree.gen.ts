@@ -10,16 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ReportProductDataFutureRouteImport } from './routes/report.product-data-future'
-import { Route as PacksNewRouteImport } from './routes/packs.new'
-import { Route as PacksPackIdRouteImport } from './routes/packs.$packId'
-import { Route as DemoRetailerRouteImport } from './routes/demo.retailer'
 import { Route as ApiTelemetryRouteImport } from './routes/api/telemetry'
+import { Route as DemoRetailerRouteImport } from './routes/demo.retailer'
+import { Route as PacksPackIdRouteImport } from './routes/packs.$packId'
+import { Route as PacksNewRouteImport } from './routes/packs.new'
+import { Route as ReportProductDataFutureRouteImport } from './routes/report.product-data-future'
 import { Route as ApiPacksIndexRouteImport } from './routes/api/packs.index'
 import { Route as ApiPacksPackIdRouteImport } from './routes/api/packs.$packId'
-import { Route as ApiPacksIngestPreviewRouteImport } from './routes/api/packs.ingest.preview'
-import { Route as ApiPacksPackIdSourceRouteImport } from './routes/api/packs.$packId.source'
 import { Route as ApiPacksPackIdRecordsRouteImport } from './routes/api/packs.$packId.records'
+import { Route as ApiPacksPackIdSourceRouteImport } from './routes/api/packs.$packId.source'
+import { Route as ApiPacksIngestPreviewRouteImport } from './routes/api/packs.ingest.preview'
 import { Route as V1EmbedProductsPackIdSkuRouteImport } from './routes/v1/embed/products.$packId.$sku'
 
 const IndexRoute = IndexRouteImport.update({
@@ -27,19 +27,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReportProductDataFutureRoute = ReportProductDataFutureRouteImport.update({
-  id: '/report/product-data-future',
-  path: '/report/product-data-future',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PacksNewRoute = PacksNewRouteImport.update({
-  id: '/packs/new',
-  path: '/packs/new',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PacksPackIdRoute = PacksPackIdRouteImport.update({
-  id: '/packs/$packId',
-  path: '/packs/$packId',
+const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
+  id: '/api/telemetry',
+  path: '/api/telemetry',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRetailerRoute = DemoRetailerRouteImport.update({
@@ -47,9 +37,19 @@ const DemoRetailerRoute = DemoRetailerRouteImport.update({
   path: '/demo/retailer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTelemetryRoute = ApiTelemetryRouteImport.update({
-  id: '/api/telemetry',
-  path: '/api/telemetry',
+const PacksPackIdRoute = PacksPackIdRouteImport.update({
+  id: '/packs/$packId',
+  path: '/packs/$packId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PacksNewRoute = PacksNewRouteImport.update({
+  id: '/packs/new',
+  path: '/packs/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportProductDataFutureRoute = ReportProductDataFutureRouteImport.update({
+  id: '/report/product-data-future',
+  path: '/report/product-data-future',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPacksIndexRoute = ApiPacksIndexRouteImport.update({
@@ -62,20 +62,20 @@ const ApiPacksPackIdRoute = ApiPacksPackIdRouteImport.update({
   path: '/api/packs/$packId',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPacksIngestPreviewRoute = ApiPacksIngestPreviewRouteImport.update({
-  id: '/api/packs/ingest/preview',
-  path: '/api/packs/ingest/preview',
-  getParentRoute: () => rootRouteImport,
+const ApiPacksPackIdRecordsRoute = ApiPacksPackIdRecordsRouteImport.update({
+  id: '/records',
+  path: '/records',
+  getParentRoute: () => ApiPacksPackIdRoute,
 } as any)
 const ApiPacksPackIdSourceRoute = ApiPacksPackIdSourceRouteImport.update({
   id: '/source',
   path: '/source',
   getParentRoute: () => ApiPacksPackIdRoute,
 } as any)
-const ApiPacksPackIdRecordsRoute = ApiPacksPackIdRecordsRouteImport.update({
-  id: '/records',
-  path: '/records',
-  getParentRoute: () => ApiPacksPackIdRoute,
+const ApiPacksIngestPreviewRoute = ApiPacksIngestPreviewRouteImport.update({
+  id: '/api/packs/ingest/preview',
+  path: '/api/packs/ingest/preview',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const V1EmbedProductsPackIdSkuRoute =
   V1EmbedProductsPackIdSkuRouteImport.update({
@@ -194,25 +194,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/report/product-data-future': {
-      id: '/report/product-data-future'
-      path: '/report/product-data-future'
-      fullPath: '/report/product-data-future'
-      preLoaderRoute: typeof ReportProductDataFutureRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/packs/new': {
-      id: '/packs/new'
-      path: '/packs/new'
-      fullPath: '/packs/new'
-      preLoaderRoute: typeof PacksNewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/packs/$packId': {
-      id: '/packs/$packId'
-      path: '/packs/$packId'
-      fullPath: '/packs/$packId'
-      preLoaderRoute: typeof PacksPackIdRouteImport
+    '/api/telemetry': {
+      id: '/api/telemetry'
+      path: '/api/telemetry'
+      fullPath: '/api/telemetry'
+      preLoaderRoute: typeof ApiTelemetryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/retailer': {
@@ -222,11 +208,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRetailerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/telemetry': {
-      id: '/api/telemetry'
-      path: '/api/telemetry'
-      fullPath: '/api/telemetry'
-      preLoaderRoute: typeof ApiTelemetryRouteImport
+    '/packs/$packId': {
+      id: '/packs/$packId'
+      path: '/packs/$packId'
+      fullPath: '/packs/$packId'
+      preLoaderRoute: typeof PacksPackIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/packs/new': {
+      id: '/packs/new'
+      path: '/packs/new'
+      fullPath: '/packs/new'
+      preLoaderRoute: typeof PacksNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report/product-data-future': {
+      id: '/report/product-data-future'
+      path: '/report/product-data-future'
+      fullPath: '/report/product-data-future'
+      preLoaderRoute: typeof ReportProductDataFutureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/packs/': {
@@ -243,12 +243,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPacksPackIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/packs/ingest/preview': {
-      id: '/api/packs/ingest/preview'
-      path: '/api/packs/ingest/preview'
-      fullPath: '/api/packs/ingest/preview'
-      preLoaderRoute: typeof ApiPacksIngestPreviewRouteImport
-      parentRoute: typeof rootRouteImport
+    '/api/packs/$packId/records': {
+      id: '/api/packs/$packId/records'
+      path: '/records'
+      fullPath: '/api/packs/$packId/records'
+      preLoaderRoute: typeof ApiPacksPackIdRecordsRouteImport
+      parentRoute: typeof ApiPacksPackIdRoute
     }
     '/api/packs/$packId/source': {
       id: '/api/packs/$packId/source'
@@ -257,12 +257,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPacksPackIdSourceRouteImport
       parentRoute: typeof ApiPacksPackIdRoute
     }
-    '/api/packs/$packId/records': {
-      id: '/api/packs/$packId/records'
-      path: '/records'
-      fullPath: '/api/packs/$packId/records'
-      preLoaderRoute: typeof ApiPacksPackIdRecordsRouteImport
-      parentRoute: typeof ApiPacksPackIdRoute
+    '/api/packs/ingest/preview': {
+      id: '/api/packs/ingest/preview'
+      path: '/api/packs/ingest/preview'
+      fullPath: '/api/packs/ingest/preview'
+      preLoaderRoute: typeof ApiPacksIngestPreviewRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/v1/embed/products/$packId/$sku': {
       id: '/v1/embed/products/$packId/$sku'
